@@ -1,0 +1,6 @@
+# Supabase CLI & GitHub Integration configuration
+# Docs: https://supabase.com/docs/guides/deployment/branching/github-integration
+project_id = "alist-admission-portal"
+
+[db]
+major_version = 17
