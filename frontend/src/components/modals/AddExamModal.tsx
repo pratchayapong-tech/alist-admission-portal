@@ -88,7 +88,6 @@ export function AddExamModal({
                 type="text"
                 value={overall}
                 onChange={(e) => setOverall(e.target.value)}
-                placeholder="e.g., 7.5 or 2180"
                 className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7] font-bold"
               />
             </div>

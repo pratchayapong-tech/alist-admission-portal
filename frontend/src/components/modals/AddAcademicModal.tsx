@@ -59,7 +59,6 @@ export function AddAcademicModal({ onClose, onAdd }: AddAcademicModalProps) {
                 type="text"
                 value={term}
                 onChange={(e) => setTerm(e.target.value)}
-                placeholder="e.g., Year 13 Predicted"
                 className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7]"
               />
             </div>
@@ -80,7 +79,6 @@ export function AddAcademicModal({ onClose, onAdd }: AddAcademicModalProps) {
               type="text"
               value={overallScore}
               onChange={(e) => setOverallScore(e.target.value)}
-              placeholder="e.g., A*AA or 42/45 or 3.94"
               className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7] font-bold"
             />
           </div>
@@ -90,7 +88,6 @@ export function AddAcademicModal({ onClose, onAdd }: AddAcademicModalProps) {
               type="text"
               value={details}
               onChange={(e) => setDetails(e.target.value)}
-              placeholder="e.g., Biology: A* · Chemistry: A · Math: A"
               className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7]"
             />
           </div>

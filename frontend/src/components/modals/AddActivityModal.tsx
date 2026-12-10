@@ -187,7 +187,6 @@ export function AddActivityModal({ studentId, onClose, onAdd }: AddActivityModal
                 type="text"
                 value={dateRange}
                 onChange={(e) => setDateRange(e.target.value)}
-                placeholder="e.g., Jul - Aug 2026"
                 className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7]"
               />
             </div>
@@ -231,7 +230,6 @@ export function AddActivityModal({ studentId, onClose, onAdd }: AddActivityModal
                 type="url"
                 value={driveLink}
                 onChange={(e) => setDriveLink(e.target.value)}
-                placeholder="https://drive.google.com/..."
                 className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7]"
               />
             </div>

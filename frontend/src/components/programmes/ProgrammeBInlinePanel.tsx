@@ -509,7 +509,7 @@ export function ProgrammeBInlinePanel({
                 type="text"
                 value={gradeTerm}
                 onChange={(e) => setGradeTerm(e.target.value)}
-                placeholder="Term / Session (e.g., Year 13)"
+                placeholder="Term / Session"
                 className="px-3 py-1.5 rounded-xl border border-[#DFD5D7]"
               />
               <input
@@ -567,7 +567,6 @@ export function ProgrammeBInlinePanel({
                     type="text"
                     value={gpa4Grades.gpax}
                     onChange={(e) => setGpa4Grades({ ...gpa4Grades, gpax: e.target.value })}
-                    placeholder="e.g., 3.94"
                     className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7] font-bold"
                   />
                 </div>
@@ -661,7 +660,6 @@ export function ProgrammeBInlinePanel({
                   type="text"
                   value={igcseSummary}
                   onChange={(e) => setIgcseSummary(e.target.value)}
-                  placeholder="e.g., 7 A*s, 2 As"
                   className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7]"
                 />
               </div>
@@ -743,7 +741,6 @@ export function ProgrammeBInlinePanel({
                     type="text"
                     value={ieltsForm[skill]}
                     onChange={(e) => setIeltsForm({ ...ieltsForm, [skill]: e.target.value })}
-                    placeholder="e.g., 7.5"
                     className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7]"
                   />
                 </div>
@@ -1325,7 +1322,6 @@ export function ProgrammeBInlinePanel({
                     type="text"
                     value={actDateRange}
                     onChange={(e) => setActDateRange(e.target.value)}
-                    placeholder="Jul - Aug 2026"
                     className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7] bg-white"
                   />
                 </div>
@@ -1356,7 +1352,6 @@ export function ProgrammeBInlinePanel({
                     type="url"
                     value={actDriveLink}
                     onChange={(e) => setActDriveLink(e.target.value)}
-                    placeholder="https://drive.google.com/..."
                     className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7] bg-white"
                   />
                 </div>
@@ -1368,7 +1363,6 @@ export function ProgrammeBInlinePanel({
                   type="text"
                   value={actOutcome}
                   onChange={(e) => setActOutcome(e.target.value)}
-                  placeholder="e.g., 2nd Prize, Full Attendance, Completed Training..."
                   className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7] bg-white"
                 />
               </div>
