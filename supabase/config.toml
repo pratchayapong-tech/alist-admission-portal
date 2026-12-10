@@ -1,5 +1,6 @@
 # Supabase CLI & GitHub Integration configuration
 # Docs: https://supabase.com/docs/guides/deployment/branching/github-integration
+# New SQL migrations placed in supabase/migrations/ deploy automatically on push to main.
 project_id = "alist-admission-portal"
 
 [db]

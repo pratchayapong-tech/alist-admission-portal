@@ -127,3 +127,21 @@ Push this repository to a **private GitHub repository**, then create **two Verce
 ## Free-Tier Maintenance Tip
 
 Supabase's free tier pauses projects after **7 days of zero activity**. If nobody logs in for a week, simply resume the project in the Supabase Dashboard (1 click), or set up a free weekly ping (e.g. via [cron-job.org](https://cron-job.org)) to hit `GET https://your-backend.vercel.app/api/health` every 5 days so it stays awake automatically.
+
+---
+
+## Automatic Deployments (GitHub → Vercel & Supabase)
+
+Pushing to `main` automatically syncs all three layers:
+
+1. **Vercel Backend (`alist-admission-backend`)** — builds and deploys `backend/` automatically.
+2. **Vercel Frontend (`alist-admission-frontend`)** — builds and deploys `frontend/` automatically.
+3. **Supabase Production (`supabase/`)** — applies any new timestamped SQL migrations added under `supabase/migrations/` automatically.
+
+To deploy future code or database changes:
+
+```bash
+git add .
+git commit -m "Describe your change"
+git push
+```
