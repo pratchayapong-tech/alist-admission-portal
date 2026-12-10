@@ -193,7 +193,6 @@ export function LoginScreen({ onSignedIn }: LoginScreenProps) {
                   autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-[#DFD5D7] focus:border-[#7A182B] focus:outline-none"
                 />
               </div>
@@ -270,7 +269,6 @@ export function LoginScreen({ onSignedIn }: LoginScreenProps) {
                     type="text"
                     value={regFirstName}
                     onChange={(e) => setRegFirstName(e.target.value)}
-                    placeholder="e.g., Pimchanok"
                     className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7] focus:border-[#7A182B] focus:outline-none"
                   />
                 </div>
@@ -281,7 +279,6 @@ export function LoginScreen({ onSignedIn }: LoginScreenProps) {
                     type="text"
                     value={regFamilyName}
                     onChange={(e) => setRegFamilyName(e.target.value)}
-                    placeholder="e.g., Wattanapong"
                     className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7] focus:border-[#7A182B] focus:outline-none"
                   />
                 </div>
@@ -294,7 +291,6 @@ export function LoginScreen({ onSignedIn }: LoginScreenProps) {
                     type="text"
                     value={regNickname}
                     onChange={(e) => setRegNickname(e.target.value)}
-                    placeholder="e.g., Nong Pim"
                     className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7] focus:border-[#7A182B] focus:outline-none"
                   />
                 </div>
@@ -319,7 +315,6 @@ export function LoginScreen({ onSignedIn }: LoginScreenProps) {
                   type="text"
                   value={regSchool}
                   onChange={(e) => setRegSchool(e.target.value)}
-                  placeholder="e.g., Triam Udom Suksa School"
                   className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7] focus:border-[#7A182B] focus:outline-none"
                 />
               </div>
@@ -332,7 +327,6 @@ export function LoginScreen({ onSignedIn }: LoginScreenProps) {
                   autoComplete="email"
                   value={regEmail}
                   onChange={(e) => setRegEmail(e.target.value)}
-                  placeholder="student@example.com"
                   className="w-full px-3 py-2 rounded-xl border border-[#DFD5D7] focus:border-[#7A182B] focus:outline-none"
                 />
               </div>
