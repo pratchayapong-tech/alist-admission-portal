@@ -1,6 +1,17 @@
 # A-list Admission Consultation Portal
 
-A full-stack student progress and admissions consulting web application built for **~20 students (plus parents)**, separated into `frontend/` and `backend/` folders and designed to run completely on the **Supabase Free** and **Vercel Free** plans.
+A full-stack student progress and TCAS admissions consulting web application built for **~20 students (plus parents)**, separated into `frontend/`, `backend/`, and `supabase/` folders and running completely on the **Vercel Free (Hobby)** and **Supabase Free** plans.
+
+---
+
+## Live Links & Connected Stack
+
+| Layer | Service | URL / Location |
+| --- | --- | --- |
+| **Source Code** | GitHub (Private) | https://github.com/pratchayapong-tech/alist-admission-portal (`main`) |
+| **Frontend Website** | Vercel (`alist-admission-frontend`) | https://alist-admission-frontend.vercel.app |
+| **Backend API** | Vercel (`alist-admission-backend`) | https://alist-admission-backend.vercel.app ([Health Check](https://alist-admission-backend.vercel.app/api/health)) |
+| **Database, Auth & Storage** | Supabase (`bjchezwrhlxffmwjasqm`, `ap-southeast-2`) | https://supabase.com/dashboard/project/bjchezwrhlxffmwjasqm |
 
 ---
 
@@ -8,11 +19,16 @@ A full-stack student progress and admissions consulting web application built fo
 
 ```text
 Alist system/
-├── backend/       # Node.js + Express + TypeScript API (Vercel Serverless) + Supabase SQL
+├── GEMINI.md      # Persistent project memory & rules for Gemini / Antigravity
+├── README.md      # Project documentation (this file)
+├── supabase/      # Supabase config.toml + versioned SQL migrations (auto-deployed on push)
+│   ├── config.toml
+│   └── migrations/
+├── backend/       # Node.js 22 + Express + TypeScript API (Vercel Serverless)
 │   ├── api/       # Vercel serverless entry point
 │   ├── src/       # Express routes, JWT auth, field-level permissions, storage & backup logic
-│   └── supabase/  # schema.sql, rls.sql, storage.sql, seed.sql (optional demo data)
-└── frontend/      # React + Vite + TypeScript + Tailwind CSS v4 SPA (Vercel Static)
+│   └── supabase/  # Original reference SQL scripts (schema.sql, rls.sql, storage.sql, seed.sql)
+└── frontend/      # React 19 + Vite 6 + TypeScript + Tailwind CSS v4 SPA (Vercel Static)
     └── src/       # Views, Programme A/B/C panels, Modals, Supabase Auth & API client
 ```
 
@@ -20,48 +36,81 @@ Alist system/
 
 ## Role & Privacy Summary
 
-- **Administrator (Single Admin — You):** Full access to Home, Students Overview, Dashboard, Monthly Progress, Cohort Results, 30-Day Deleted Bin, Settings (creating/managing Student & Parent accounts), and CSV/JSON Backups.
+- **Administrator (Sole Admin — `PGak` / `pratchayapong@gmail.com`):** Full access to Home, Students Overview, Dashboard, Monthly Progress, Cohort Results, 30-Day Deleted Bin, Settings (managing Student & Parent accounts), and CSV/JSON Backups.
 - **Student / Parent (`Viewer`):** Can view only their own / child's profile (read-only), generate their own Monthly Progress PDF, and view **server-anonymised Cohort Results**.
-- **Student / Parent (`Editor`):** Same as Viewer, plus can edit their own **School Grades**, **Standardised Exam Scores** (with private PDF/image report uploads), **Portfolio Activities** (with private photo uploads), and **Plan A / B / C targets**.
-- **Hidden & Admin-Only Data:** **Advisor Notes** and **Care Status** (`On Plan` / `Watchlist` / `Urgent Care`) are stripped on the backend and never shown to Students or Parents. **Applications & Admission Outcomes**, **Consultation Logs**, and **Monthly Summaries** are Admin-only to edit.
+- **Student / Parent (`Editor`):** Same as Viewer, plus can edit their own **School Grades**, **Standardised Exam Scores** (with private PDF/image uploads), **Portfolio Activities** (with private photo uploads), and **Plan A / B / C targets**.
+- **Student Self-Registration:** New students can register directly on the login page via **Student Sign Up**, which creates a pre-confirmed Supabase Auth account, a linked student profile, and an `editor` role automatically (your Admin email is reserved and blocked from student registration).
+- **Hidden & Admin-Only Data:** **Advisor Notes** and **Care Status** (`On Plan` / `Watchlist` / `Urgent Care`) are stripped on the backend and never sent to Students or Parents. **Applications & Admission Outcomes**, **Consultation Logs**, and **Monthly Summaries** are Admin-only to edit.
 
 ---
 
-## Step 1: Set Up Supabase (Free Plan)
+## Admin First-Time Access
 
-1. Go to [Supabase](https://supabase.com) and create a new free project.
-2. Open **SQL Editor** and run these scripts from `backend/supabase/` **in order**:
-   1. `backend/supabase/schema.sql` — creates `students`, `user_profiles`, and `announcements` tables.
-   2. `backend/supabase/rls.sql` — enables Row-Level Security so browser clients cannot bypass the backend API.
-   3. `backend/supabase/storage.sql` — creates the private `student-files` bucket (10 MB per file, PDF & images).
-   4. *(Optional)* `backend/supabase/seed.sql` — inserts the 5 demo students and 2 welcome announcements for testing. Skip this if you want a blank database.
-3. **Disable public sign-ups:**
-   - Go to **Authentication → Sign In / Providers → Email** and turn **OFF** *Allow new users to sign up* (students and parents should only be created by you in Settings).
-4. **Create your Admin account:**
-   - Go to **Authentication → Users → Add user → Create new user**.
-   - Enter your Admin email & password and check **Auto Confirm User**.
-   - Copy your new user's **User UID** (`uuid`) and run this SQL in the SQL Editor (replacing the placeholders):
+You do **not** sign up through the website's Student Sign Up tab, and you do **not** need to run SQL manually:
 
-```sql
-insert into public.user_profiles (id, email, display_name, role, account_type, linked_student_id)
-values (
-  'PASTE-YOUR-ADMIN-USER-UUID-HERE',
-  'your-admin-email@example.com',
-  'Lead Advisor',
-  'admin',
-  'admin',
-  null
-);
+1. Open Supabase Auth Users: https://supabase.com/dashboard/project/bjchezwrhlxffmwjasqm/auth/users
+2. Click **Add user → Create new user**:
+   - **Email:** `pratchayapong@gmail.com` *(matches `ADMIN_EMAIL`)*
+   - **Password:** choose your Admin password
+   - Check **Auto Confirm User** and click **Create user**
+3. Visit https://alist-admission-frontend.vercel.app and log in on the **Sign In** tab.
+   - On your first sign-in, `backend/src/middleware/auth.ts` automatically provisions your sole `admin` profile (`PGak`) in `public.user_profiles`.
+
+---
+
+## Automatic Deployments (GitHub → Vercel & Supabase)
+
+This repository is connected to both **Vercel** and **Supabase**. Any push to `main` automatically deploys across the entire stack:
+
+1. **Vercel Backend (`alist-admission-backend`):** Builds `backend/` (`tsc --noEmit`) and deploys the serverless API.
+2. **Vercel Frontend (`alist-admission-frontend`):** Builds `frontend/` (`tsc --noEmit && vite build`) and deploys the web app.
+3. **Supabase Production (`bjchezwrhlxffmwjasqm`):** Applies any new timestamped SQL migration files added under `supabase/migrations/`.
+
+### Day-to-Day Update Commands
+
+```bash
+git add .
+git commit -m "Describe your change"
+git push
 ```
 
-5. Copy your API keys from **Project Settings → API**:
-   - `Project URL`
-   - `anon` `public` key
-   - `service_role` `secret` key *(keep this strictly inside `backend/` — NEVER put it in `frontend/`!)*
+### Making Database Schema Changes
+
+1. Create a new timestamped SQL file under `supabase/migrations/` (for example `supabase/migrations/20261215120000_add_notes_field.sql`). Never edit migrations that have already been applied.
+2. For any **new table**, always enable RLS and explicitly grant `service_role` access (Supabase's secure-by-default Data API does not grant table privileges automatically):
+   ```sql
+   alter table public.your_table enable row level security;
+   grant select, insert, update, delete on table public.your_table to service_role;
+   ```
+3. Commit and `git push` to `main` — Supabase will apply the migration automatically.
 
 ---
 
-## Step 2: Run Locally
+## Environment Variables Reference
+
+Never commit `.env` files or secret keys to Git. Configure them in Vercel Project Settings → Environment Variables (or local `.env` files for local development).
+
+### Backend (`backend/` → Vercel `alist-admission-backend`)
+| Variable | Purpose |
+| --- | --- |
+| `SUPABASE_URL` | Supabase Project URL (`https://bjchezwrhlxffmwjasqm.supabase.co`) |
+| `SUPABASE_ANON_KEY` | Supabase anon / publishable key (used to verify user JWTs) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase secret / `service_role` key (**backend only — never in frontend**) |
+| `SUPABASE_STORAGE_BUCKET` | Private storage bucket name (`student-files`) |
+| `ADMIN_EMAIL` | Sole Admin email (`pratchayapong@gmail.com`) |
+| `ADMIN_DISPLAY_NAME` | Admin display name (`PGak`) |
+| `FRONTEND_URL` | Comma-separated allowed CORS origins (live frontend URLs + `http://localhost:5173`) |
+
+### Frontend (`frontend/` → Vercel `alist-admission-frontend`)
+| Variable | Purpose |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Supabase Project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase anon / publishable key |
+| `VITE_API_BASE_URL` | Live backend API URL (no trailing slash) |
+
+---
+
+## Local Development
 
 ### Backend (`http://localhost:4000`)
 ```bash
@@ -81,67 +130,15 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173` and sign in with your Admin email & password.
-
 ---
 
-## Step 3: Deploy to Vercel (Free Plan)
+## Giving Access to Students & Parents
 
-Push this repository to a **private GitHub repository**, then create **two Vercel projects** pointing to the same repo:
-
-### Vercel Project #1 — Backend API
-1. In Vercel, click **Add New → Project** and select your GitHub repo.
-2. Set **Root Directory** to `backend`.
-3. Add Environment Variables:
-   - `SUPABASE_URL` = your Supabase Project URL
-   - `SUPABASE_ANON_KEY` = your Supabase anon public key
-   - `SUPABASE_SERVICE_ROLE_KEY` = your Supabase service_role secret key
-   - `SUPABASE_STORAGE_BUCKET` = `student-files`
-   - `FRONTEND_URL` = `http://localhost:5173` *(you will update this to your live frontend URL right after deploying Project #2)*
-4. Click **Deploy** and copy your live backend URL (e.g. `https://alist-backend.vercel.app`).
-5. Verify by visiting `https://alist-backend.vercel.app/api/health` — it should return `{"ok": true, ...}`.
-
-### Vercel Project #2 — Frontend Website
-1. In Vercel, click **Add New → Project** and select the **same** GitHub repo.
-2. Set **Root Directory** to `frontend` (Framework Preset: **Vite**).
-3. Add Environment Variables:
-   - `VITE_SUPABASE_URL` = your Supabase Project URL
-   - `VITE_SUPABASE_ANON_KEY` = your Supabase anon public key
-   - `VITE_API_BASE_URL` = your deployed backend URL (e.g. `https://alist-backend.vercel.app`, with **no** trailing slash)
-4. Click **Deploy** and copy your live website URL (e.g. `https://alist-portal.vercel.app`).
-5. Go back to **Vercel Project #1 (Backend) → Settings → Environment Variables**, update `FRONTEND_URL` to `https://alist-portal.vercel.app` (or `https://alist-portal.vercel.app,http://localhost:5173`), and **Redeploy** the backend so CORS allows your live frontend.
-
----
-
-## Step 4: Giving Access to Your ~20 Students & Parents
-
-1. Sign in as Admin on your live website.
-2. Add each student in **Students Overview → + Add Student**.
-3. Open **Settings → Student & Parent Access Roles**:
-   - Choose `Student` or `Parent`, select the linked student, pick `Viewer (Read-Only)` or `Editor`, enter their email & initial password, and click **+ Create Portal Account**.
-   - Share their email, initial password, and your website URL with them.
-   - You can switch anyone between `Viewer` and `Editor`, reset their password, or remove their access at any time from Settings.
+- **Students:** Can create their own `Editor` account directly via **Student Sign Up** on the login page, or you can create their account in **Settings → Student & Parent Access Roles**.
+- **Parents:** Create their account in **Settings → Student & Parent Access Roles**, select the linked student, choose `Viewer (Read-Only)` or `Editor`, and share their login details and the portal URL.
 
 ---
 
 ## Free-Tier Maintenance Tip
 
-Supabase's free tier pauses projects after **7 days of zero activity**. If nobody logs in for a week, simply resume the project in the Supabase Dashboard (1 click), or set up a free weekly ping (e.g. via [cron-job.org](https://cron-job.org)) to hit `GET https://your-backend.vercel.app/api/health` every 5 days so it stays awake automatically.
-
----
-
-## Automatic Deployments (GitHub → Vercel & Supabase)
-
-Pushing to `main` automatically syncs all three layers:
-
-1. **Vercel Backend (`alist-admission-backend`)** — builds and deploys `backend/` automatically.
-2. **Vercel Frontend (`alist-admission-frontend`)** — builds and deploys `frontend/` automatically.
-3. **Supabase Production (`supabase/`)** — applies any new timestamped SQL migrations added under `supabase/migrations/` automatically.
-
-To deploy future code or database changes:
-
-```bash
-git add .
-git commit -m "Describe your change"
-git push
-```
+Supabase's free tier pauses projects after **7 days of zero activity**. If nobody logs in for a week, resume the project in the Supabase Dashboard (1 click), or set up a free ping (e.g. via [cron-job.org](https://cron-job.org)) to hit `GET https://alist-admission-backend.vercel.app/api/health` every 5 days so it stays awake automatically.
